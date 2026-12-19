@@ -1,0 +1,1273 @@
+{
+  "lastUpdated": "2026-12-11",
+  "schemaVersion": 1,
+  "races": [
+    {
+      "id": "tr-20261212-1",
+      "name": "2026 연합뉴스 하남 국제 트레일런 페스티벌",
+      "date": "2026-12-12",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경기 하남",
+      "type": "trail",
+      "distances": [
+        "28K",
+        "15K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2026-%EC%97%B0%ED%95%A9%EB%89%B4%EC%8A%A4-%ED%95%98%EB%82%A8-%EA%B5%AD%EC%A0%9C-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0-%ED%8E%98%EC%8A%A4%ED%8B%B0%EB%B2%8C",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2026-12-13"
+    },
+    {
+      "id": "tr-20261212-0",
+      "name": "봉담알프스 트레일 러닝",
+      "date": "2026-12-12",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경기",
+      "type": "trail",
+      "distances": [
+        "16K",
+        "11K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-%EB%B4%89%EB%8B%B4%EC%95%8C%ED%94%84%EC%8A%A4-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EB%9F%AC%EB%8B%9D",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20261213-3",
+      "name": "2026 제2회 일자산 트레일러닝대회",
+      "date": "2026-12-13",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "8K",
+        "4K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2026-%EC%A0%9C2%ED%9A%8C-%EC%9D%BC%EC%9E%90%EC%82%B0-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%AC%EB%8B%9D%EB%8C%80%ED%9A%8C",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20261213-2",
+      "name": "부산 금정산성트레일",
+      "date": "2026-12-13",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "부산",
+      "type": "trail",
+      "distances": [
+        "18K",
+        "12K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-%EB%B6%80%EC%82%B0-%EA%B8%88%EC%A0%95%EC%82%B0%EC%84%B1%ED%8A%B8%EB%A0%88%EC%9D%BC",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20261225-4",
+      "name": "OSK 서울둘레길 100마일 트레일워커 (겨울)",
+      "date": "2026-12-25",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "100M"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/osk-%EC%84%9C%EC%9A%B8%EB%91%98%EB%A0%88%EA%B8%B8-100%EB%A7%88%EC%9D%BC-%ED%8A%B8%EB%A0%88%EC%9D%BC%EC%9B%8C%EC%BB%A4-%EA%B2%A8%EC%9A%B8%EB%B2%84%EC%A0%84",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2026-12-26"
+    },
+    {
+      "id": "tr-20261227-5",
+      "name": "경주남산-통포트레일런",
+      "date": "2026-12-27",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경북 경주",
+      "type": "trail",
+      "distances": [
+        "18K",
+        "10K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-%EA%B2%BD%EC%A3%BC%EB%82%A8%EC%82%B0-%ED%86%B5%ED%8F%AC%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20261231-6",
+      "name": "2027 거제 산타GO P200",
+      "date": "2026-12-31",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경남 거제",
+      "type": "trail",
+      "distances": [],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EA%B1%B0%EC%A0%9C-%EC%82%B0%ED%83%80go-p200",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-kuma-newyear-geumsan",
+      "name": "2027 전마협 새해 동계 마라톤",
+      "date": "2027-01-10",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "충남 금산",
+      "type": "road",
+      "distances": [
+        "하프",
+        "10K",
+        "5K"
+      ],
+      "registration": {
+        "start": "2026-10-12",
+        "end": "2026-12-30"
+      },
+      "url": "",
+      "source": "네이버",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "2027-yeosu-ocean",
+      "name": "제21회 여수해양마라톤",
+      "date": "2027-01-10",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전남 여수",
+      "type": "road",
+      "distances": [
+        "풀코스",
+        "하프",
+        "10K",
+        "5K"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "네이버",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "2027-hk100",
+      "name": "Hong Kong 100 Ultra Trail 2027",
+      "date": "2027-01-21",
+      "region": "overseas",
+      "country": "홍콩",
+      "city": "사이쿵 (Pak Tam Chung)",
+      "type": "trail",
+      "distances": [
+        "100K",
+        "53K"
+      ],
+      "registration": null,
+      "url": "https://hk100ultra.com/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-01-24"
+    },
+    {
+      "id": "2027-polarbear",
+      "name": "2027 북극곰 마라톤",
+      "date": "2027-01-23",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "road",
+      "distances": [
+        "하프",
+        "10K",
+        "5K"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "네이버",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "tr-20270123-7",
+      "name": "2027 스노우 트레일 런 태백",
+      "date": "2027-01-23",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "강원 태백",
+      "type": "trail",
+      "distances": [
+        "30K",
+        "17K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%8A%A4%EB%85%B8%EC%9A%B0-%ED%8A%B8%EB%A0%88%EC%9D%BC-%EB%9F%B0-%ED%83%9C%EB%B0%B1",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2027-01-24"
+    },
+    {
+      "id": "tr-20270130-8",
+      "name": "2027 대관령 시리즈 겨울편 in 하늘목장",
+      "date": "2027-01-30",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "강원 평창",
+      "type": "trail",
+      "distances": [
+        "11K",
+        "5K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EB%8C%80%EA%B4%80%EB%A0%B9-%EC%8B%9C%EB%A6%AC%EC%A6%88-%EA%B2%A8%EC%9A%B8%ED%8E%B8-in-%ED%95%98%EB%8A%98%EB%AA%A9%EC%9E%A5-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0-%ED%8A%B8%EB%A0%88%ED%82%B9",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-tarawera",
+      "name": "Tarawera Ultra-Trail by UTMB",
+      "date": "2027-02-13",
+      "region": "overseas",
+      "country": "뉴질랜드",
+      "city": "로토루아",
+      "type": "trail",
+      "distances": [
+        "100M",
+        "100K",
+        "50K",
+        "20K"
+      ],
+      "registration": null,
+      "url": "https://utmb.world/open-registrations",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-02-14"
+    },
+    {
+      "id": "2027-miryang-arirang",
+      "name": "제23회 밀양아리랑마라톤",
+      "date": "2027-02-20",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경남 밀양",
+      "type": "road",
+      "distances": [
+        "하프",
+        "10K",
+        "5K"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "네이버",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "2027-hopedream-winter",
+      "name": "희망드림 제24회 동계마라톤대회",
+      "date": "2027-02-27",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울 여의도",
+      "type": "road",
+      "distances": [
+        "32K",
+        "하프",
+        "10K",
+        "5K"
+      ],
+      "registration": {
+        "start": "2026-11-12",
+        "end": "2027-01-10"
+      },
+      "url": "",
+      "source": "네이버",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "2027-daegu-marathon",
+      "name": "2027 대구마라톤",
+      "date": "2027-02-28",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "대구",
+      "type": "road",
+      "distances": [
+        "풀코스",
+        "10K",
+        "5K"
+      ],
+      "registration": {
+        "start": "2026-10-12",
+        "end": "2026-11-01"
+      },
+      "url": "",
+      "source": "네이버",
+      "status": "확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "2027-puerto-vallarta",
+      "name": "Puerto Vallarta México by UTMB",
+      "date": "2027-03-05",
+      "region": "overseas",
+      "country": "멕시코",
+      "city": "산세바스티안델오에스테",
+      "type": "trail",
+      "distances": [],
+      "registration": null,
+      "url": "",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-03-06"
+    },
+    {
+      "id": "tr-20270306-9",
+      "name": "2027 제5회 대전트레일 스피드런",
+      "date": "2027-03-06",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "대전",
+      "type": "trail",
+      "distances": [
+        "30K",
+        "16K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%A0%9C5%ED%9A%8C-%EB%8C%80%EC%A0%84%ED%8A%B8%EB%A0%88%EC%9D%BC-%EC%8A%A4%ED%94%BC%EB%93%9C%EB%9F%B0",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-tokyo-marathon",
+      "name": "Tokyo Marathon 2027",
+      "date": "2027-03-07",
+      "region": "overseas",
+      "country": "일본",
+      "city": "도쿄",
+      "type": "road",
+      "distances": [
+        "풀코스"
+      ],
+      "registration": {
+        "start": "2026-08-14",
+        "end": "2026-08-28"
+      },
+      "url": "https://www.marathon.tokyo/en/",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "tr-20270314-10",
+      "name": "제15회 산불예방 남산 우정마라톤대회",
+      "date": "2027-03-14",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "15K",
+        "8K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-%EC%A0%9C15%ED%9A%8C-%EC%82%B0%EB%B6%88%EC%98%88%EB%B0%A9-%EB%82%A8%EC%82%B0-%EC%9A%B0%EC%A0%95%EB%A7%88%EB%9D%BC%ED%86%A4%EB%8C%80%ED%9A%8C",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-chianti",
+      "name": "Chianti Ultra Trail by UTMB",
+      "date": "2027-03-18",
+      "region": "overseas",
+      "country": "이탈리아",
+      "city": "라다 인 키안티",
+      "type": "trail",
+      "distances": [
+        "100M",
+        "100K",
+        "50K",
+        "20K"
+      ],
+      "registration": null,
+      "url": "https://utmb.world/open-registrations",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-03-21"
+    },
+    {
+      "id": "2027-seoul-marathon",
+      "name": "2027 서울마라톤 (제97회 동아마라톤)",
+      "date": "2027-03-21",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "road",
+      "distances": [
+        "풀코스",
+        "10K"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "네이버",
+      "status": "확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "tr-20270402-11",
+      "name": "제7회 장수 트레일레이스",
+      "date": "2027-04-02",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전북 장수",
+      "type": "trail",
+      "distances": [
+        "70K",
+        "38.7K",
+        "20K",
+        "5K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/%EC%A0%9C7%ED%9A%8C-%EC%9E%A5%EC%88%98-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%A0%88%EC%9D%B4%EC%8A%A4",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2027-04-04"
+    },
+    {
+      "id": "tr-20270408-12",
+      "name": "2027 제주국제트레일러닝 100K",
+      "date": "2027-04-08",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "제주",
+      "type": "trail",
+      "distances": [
+        "100K",
+        "36K",
+        "10K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%A0%9C%EC%A3%BC%EA%B5%AD%EC%A0%9C%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%AC%EB%8B%9D-100k",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2027-04-11"
+    },
+    {
+      "id": "tr-20270410-14",
+      "name": "2027 제2회 김제트레일레이스",
+      "date": "2027-04-10",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전북 김제",
+      "type": "trail",
+      "distances": [
+        "40K",
+        "20K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%A0%9C2%ED%9A%8C-%EA%B9%80%EC%A0%9C%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%A0%88%EC%9D%B4%EC%8A%A4",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270410-13",
+      "name": "청남대울트라마라톤",
+      "date": "2027-04-10",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "충북 청주",
+      "type": "road",
+      "distances": [
+        "100K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/%EC%B2%AD%EB%82%A8%EB%8C%80%EC%9A%B8%ED%8A%B8%EB%9D%BC%EB%A7%88%EB%9D%BC%ED%86%A4",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270417-15",
+      "name": "2027 SNTR (성남트레일)",
+      "date": "2027-04-17",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경기 성남",
+      "type": "trail",
+      "distances": [
+        "65K",
+        "21K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-sntr-%EC%84%B1%EB%82%A8%ED%8A%B8%EB%A0%88%EC%9D%BC",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270418-16",
+      "name": "2027 제4회 무등산 더블하트 국제 트레일런",
+      "date": "2027-04-18",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "광주",
+      "type": "trail",
+      "distances": [
+        "50K",
+        "40K",
+        "16K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%A0%9C4%ED%9A%8C-%EB%AC%B4%EB%93%B1%EC%82%B0-%EB%8D%94%EB%B8%94%ED%95%98%ED%8A%B8-%EA%B5%AD%EC%A0%9C-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270418-17",
+      "name": "2027 제6회 UTMB INDEX 17산 90KM",
+      "date": "2027-04-18",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "90K",
+        "38K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EC%A0%9C6%ED%9A%8C-utmb-index-17%EC%82%B0-90km-%EC%82%B0%EB%B6%88%EC%A1%B0%EC%8B%AC",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-boston-marathon",
+      "name": "Boston Marathon 2027",
+      "date": "2027-04-19",
+      "region": "overseas",
+      "country": "미국",
+      "city": "보스턴",
+      "type": "road",
+      "distances": [
+        "풀코스"
+      ],
+      "registration": {
+        "start": "2026-09-14",
+        "end": "2026-09-18"
+      },
+      "url": "https://www.baa.org/",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "2027-canyons",
+      "name": "HOKA Canyons Endurance Runs by UTMB",
+      "date": "2027-04-22",
+      "region": "overseas",
+      "country": "미국",
+      "city": "캘리포니아 오번",
+      "type": "trail",
+      "distances": [
+        "100M",
+        "100K",
+        "50K",
+        "25K"
+      ],
+      "registration": null,
+      "url": "https://canyons.utmb.world/runners/registration",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-04-25"
+    },
+    {
+      "id": "tr-20270424-18",
+      "name": "2027 KOREA 50K (동두천)",
+      "date": "2027-04-24",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경기 동두천",
+      "type": "trail",
+      "distances": [
+        "50K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-korea-50k-%EB%8F%99%EB%91%90%EC%B2%9Cddc",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-london-marathon",
+      "name": "TCS London Marathon 2027",
+      "date": "2027-04-24",
+      "region": "overseas",
+      "country": "영국",
+      "city": "런던",
+      "type": "road",
+      "distances": [
+        "풀코스"
+      ],
+      "registration": null,
+      "url": "https://www.tcslondonmarathon.com",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-04-25"
+    },
+    {
+      "id": "tr-20270502-19",
+      "name": "2027 덕유산 육구종주 Trail Running",
+      "date": "2027-05-02",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전북 무주",
+      "type": "trail",
+      "distances": [
+        "33K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EB%8D%95%EC%9C%A0%EC%82%B0-%EC%9C%A1%EA%B5%AC%EC%A2%85%EC%A3%BC-trail-running",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270508-20",
+      "name": "2027 디트레일 봄 대회 · 대덕",
+      "date": "2027-05-08",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "",
+      "type": "trail",
+      "distances": [
+        "50K",
+        "28K",
+        "10K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EB%94%94%ED%8A%B8%EB%A0%88%EC%9D%BC-%EB%B4%84-%EB%8C%80%ED%9A%8C-%EB%8C%80%EB%8D%95",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2027-05-09"
+    },
+    {
+      "id": "busan50k-2027",
+      "name": "BUSAN 50K",
+      "date": "2027-05-08",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "부산 금정",
+      "type": "trail",
+      "distances": [
+        "50K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/5742/busan50k/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270508-21",
+      "name": "제6회 전국무등산무돌길완주대회",
+      "date": "2027-05-08",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "광주",
+      "type": "trail",
+      "distances": [
+        "51.8K",
+        "5.18K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-%EC%A0%9C6%ED%9A%8C-%EC%A0%84%EA%B5%AD%EB%AC%B4%EB%93%B1%EC%82%B0%EB%AC%B4%EB%8F%8C%EA%B8%B8%EC%99%84%EC%A3%BC%EB%8C%80%ED%9A%8C",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-uta",
+      "name": "HOKA Ultra-Trail Australia by UTMB",
+      "date": "2027-05-13",
+      "region": "overseas",
+      "country": "호주",
+      "city": "카툼바",
+      "type": "trail",
+      "distances": [],
+      "registration": null,
+      "url": "https://utmb.world/open-registrations",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-05-16"
+    },
+    {
+      "id": "2027-snowdonia",
+      "name": "Ultra-Trail Snowdonia by UTMB",
+      "date": "2027-05-14",
+      "region": "overseas",
+      "country": "영국",
+      "city": "돌위델란",
+      "type": "trail",
+      "distances": [],
+      "registration": null,
+      "url": "",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-05-16"
+    },
+    {
+      "id": "tnf100-korea-2027",
+      "name": "TNF100 코리아",
+      "date": "2027-05-15",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "강원 강릉",
+      "type": "trail",
+      "distances": [
+        "100K",
+        "50K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/6354/tnf100korea/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270516-22",
+      "name": "2027 제39회 지리산 (UTMB INDEX/ITRA 인증)",
+      "date": "2027-05-16",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전남",
+      "type": "trail",
+      "distances": [
+        "48K",
+        "40K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EC%A0%9C39%ED%9A%8C-%EC%A7%80%EB%A6%AC%EC%82%B0-utmb-index-itra-%EC%9D%B8%EC%A6%9D-%EB%8C%80%ED%9A%8C",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270522-25",
+      "name": "2027 GEOJE100K (제14회)",
+      "date": "2027-05-22",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경남 거제",
+      "type": "trail",
+      "distances": [
+        "100K",
+        "64K",
+        "37K",
+        "27K",
+        "15K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-geoje100k-%EC%A0%9C14%ED%9A%8C",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2027-05-23"
+    },
+    {
+      "id": "tr-20270522-23",
+      "name": "2027 금강울트라마라톤",
+      "date": "2027-05-22",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "",
+      "type": "road",
+      "distances": [
+        "100K",
+        "50K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EA%B8%88%EA%B0%95%EC%9A%B8%ED%8A%B8%EB%9D%BC%EB%A7%88%EB%9D%BC%ED%86%A4",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270522-24",
+      "name": "2027 옥스팜 트레일워커",
+      "date": "2027-05-22",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "",
+      "type": "trail",
+      "distances": [
+        "100K",
+        "50K",
+        "25K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%98%A5%EC%8A%A4%ED%8C%9C-%ED%8A%B8%EB%A0%88%EC%9D%BC%EC%9B%8C%EC%BB%A4",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11",
+      "endDate": "2027-05-23"
+    },
+    {
+      "id": "2027-capetown-marathon",
+      "name": "Cape Town Marathon 2027",
+      "date": "2027-05-23",
+      "region": "overseas",
+      "country": "남아프리카공화국",
+      "city": "케이프타운",
+      "type": "road",
+      "distances": [
+        "풀코스"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "tr-20270529-26",
+      "name": "2027 삼삼트레일런 (의정부)",
+      "date": "2027-05-29",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경기 의정부",
+      "type": "trail",
+      "distances": [
+        "36K",
+        "16K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%82%BC%EC%82%BC%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0-%EC%9D%98%EC%A0%95%EB%B6%80",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-chattanooga",
+      "name": "Ultra Trail Chattanooga by UTMB",
+      "date": "2027-06-04",
+      "region": "overseas",
+      "country": "미국",
+      "city": "채터누가",
+      "type": "trail",
+      "distances": [],
+      "registration": null,
+      "url": "",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-06-06"
+    },
+    {
+      "id": "2027-mozart100",
+      "name": "mozart 100 by UTMB",
+      "date": "2027-06-05",
+      "region": "overseas",
+      "country": "오스트리아",
+      "city": "푸슐암제",
+      "type": "trail",
+      "distances": [
+        "100M",
+        "100K",
+        "50K",
+        "20K"
+      ],
+      "registration": null,
+      "url": "https://utmb.world/open-registrations",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "tr-20270606-27",
+      "name": "2027 남한산성 1222계단 Trail Running",
+      "date": "2027-06-06",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "15K",
+        "8K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EB%82%A8%ED%95%9C%EC%82%B0%EC%84%B1-1222%EA%B3%84%EB%8B%A8-trail-running",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "korea50k-2027",
+      "name": "코리아50K 춘천",
+      "date": "2027-06-06",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "강원 춘천",
+      "type": "trail",
+      "distances": [
+        "50K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/6661/korea-50k-chuncheon/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-andorra",
+      "name": "Trail 100 Andorra by UTMB",
+      "date": "2027-06-10",
+      "region": "overseas",
+      "country": "안도라",
+      "city": "오르디노",
+      "type": "trail",
+      "distances": [
+        "100M",
+        "100K",
+        "50K",
+        "20K"
+      ],
+      "registration": null,
+      "url": "https://utmb.world/open-registrations",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-06-13"
+    },
+    {
+      "id": "2027-lavaredo",
+      "name": "La Sportiva Lavaredo Ultra Trail by UTMB",
+      "date": "2027-06-23",
+      "region": "overseas",
+      "country": "이탈리아",
+      "city": "코르티나담페초",
+      "type": "trail",
+      "distances": [
+        "100M",
+        "100K",
+        "50K",
+        "20K"
+      ],
+      "registration": null,
+      "url": "https://utmb.world/open-registrations",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-06-27"
+    },
+    {
+      "id": "tr-20270704-28",
+      "name": "2027 안산·인왕산·북악산 트레일런",
+      "date": "2027-07-04",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "11K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EC%95%88%EC%82%B0-%EC%9D%B8%EC%99%95%EC%82%B0-%EB%B6%81%EC%95%85%EC%82%B0-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270718-29",
+      "name": "2027 UiiT (울릉도국제트레일)",
+      "date": "2027-07-18",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경북 울릉",
+      "type": "trail",
+      "distances": [
+        "40K",
+        "16K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-uiit-%EC%9A%B8%EB%A6%89%EB%8F%84%EA%B5%AD%EC%A0%9C%ED%8A%B8%EB%A0%88%EC%9D%BC",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270725-30",
+      "name": "2027 제8회 청계·범바위·인릉산 트레일런",
+      "date": "2027-07-25",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "서울",
+      "type": "trail",
+      "distances": [
+        "21K",
+        "8K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EC%A0%9C8%ED%9A%8C-%EC%B2%AD%EA%B3%84-%EB%B2%94%EB%B0%94%EC%9C%84-%EC%9D%B8%EB%A6%89%EC%82%B0-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270814-31",
+      "name": "2027 제2회 영남알프스9봉 트레일레이스",
+      "date": "2027-08-14",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "울산 울주",
+      "type": "trail",
+      "distances": [
+        "87K",
+        "62K",
+        "45K",
+        "23K",
+        "17K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%A0%9C2%ED%9A%8C-%EC%98%81%EB%82%A8%EC%95%8C%ED%94%84%EC%8A%A49%EB%B4%89-%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%A0%88%EC%9D%B4%EC%8A%A4",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270815-32",
+      "name": "2027 제40회 김완기배 지리산 종주",
+      "date": "2027-08-15",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전남",
+      "type": "trail",
+      "distances": [
+        "48K",
+        "40K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EC%A0%9C40%ED%9A%8C-%EA%B9%80%EC%99%84%EA%B8%B0%EB%B0%B0-%EC%A7%80%EB%A6%AC%EC%82%B0-%EC%A2%85%EC%A3%BC",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-utmb",
+      "name": "HOKA UTMB Mont-Blanc 2027",
+      "date": "2027-08-22",
+      "region": "overseas",
+      "country": "프랑스",
+      "city": "샤모니",
+      "type": "trail",
+      "distances": [
+        "UTMB 100M",
+        "CCC 100K",
+        "OCC 50K"
+      ],
+      "registration": null,
+      "url": "https://utmb.world/news/Schedule-Mont-Blanc",
+      "source": "구글",
+      "status": "확정",
+      "updatedAt": "2026-12-09",
+      "endDate": "2027-08-28"
+    },
+    {
+      "id": "2027-sydney-marathon",
+      "name": "Sydney Marathon 2027",
+      "date": "2027-08-29",
+      "region": "overseas",
+      "country": "호주",
+      "city": "시드니",
+      "type": "road",
+      "distances": [
+        "풀코스"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "jangsu-fall-2027",
+      "name": "장수 트레일레이스 가을 (with THE NORTH FACE)",
+      "date": "2027-09-17",
+      "endDate": "2027-09-18",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "전북 장수",
+      "type": "trail",
+      "distances": [
+        "169K",
+        "102K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/3802/jangsu-trail-race-fall-with-the-north-face/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270926-34",
+      "name": "2027 설악산 공룡능선 울트라트레일",
+      "date": "2027-09-26",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "강원 속초",
+      "type": "trail",
+      "distances": [
+        "27K",
+        "22K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/ev-2027-%EC%84%A4%EC%95%85%EC%82%B0-%EA%B3%B5%EB%A3%A1%EB%8A%A5%EC%84%A0-%EC%9A%B8%ED%8A%B8%EB%9D%BC%ED%8A%B8%EB%A0%88%EC%9D%BC-utmb-index-itra",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "tr-20270926-33",
+      "name": "2027 제3회 아산 이순신트레일런",
+      "date": "2027-09-26",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "충남 아산",
+      "type": "trail",
+      "distances": [
+        "60K",
+        "46K",
+        "30K"
+      ],
+      "registration": null,
+      "url": "https://trailrunners.kr/races/2027-%EC%A0%9C3%ED%9A%8C-%EC%95%84%EC%82%B0-%EC%9D%B4%EC%88%9C%EC%8B%A0%ED%8A%B8%EB%A0%88%EC%9D%BC%EB%9F%B0",
+      "source": "트레일러너들",
+      "status": "확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "2027-berlin-marathon",
+      "name": "Berlin Marathon 2027",
+      "date": "2027-09-26",
+      "region": "overseas",
+      "country": "독일",
+      "city": "베를린",
+      "type": "road",
+      "distances": [
+        "풀코스"
+      ],
+      "registration": null,
+      "url": "",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-09"
+    },
+    {
+      "id": "transjeju-2027",
+      "name": "트랜스제주 by UTMB",
+      "date": "2027-10-01",
+      "endDate": "2027-10-02",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "제주",
+      "type": "trail",
+      "distances": [
+        "148K",
+        "104K",
+        "60K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/286/transjeju-by-utmb/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "ulju-ninepeaks-2027",
+      "name": "울주 트레일 나인피크",
+      "date": "2027-10-29",
+      "endDate": "2027-10-31",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "울산 울주",
+      "type": "trail",
+      "distances": [
+        "125K",
+        "97K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/306/ulju-trail-nine-peaks/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "legend-trail-2027",
+      "name": "레전드 트레일 (문경)",
+      "date": "2027-11-06",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "경북 문경",
+      "type": "trail",
+      "distances": [
+        "51K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/10592/legend-trail/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "gachang-trail-2027",
+      "name": "가창 트레일 테이크오버",
+      "date": "2027-11-13",
+      "region": "domestic",
+      "country": "대한민국",
+      "city": "대구",
+      "type": "trail",
+      "distances": [
+        "55K"
+      ],
+      "registration": null,
+      "url": "https://ultraracecalendar.com/events/9947/gachang-trail-takeover/",
+      "source": "구글",
+      "status": "미확정",
+      "updatedAt": "2026-12-11"
+    }
+  ]
+}

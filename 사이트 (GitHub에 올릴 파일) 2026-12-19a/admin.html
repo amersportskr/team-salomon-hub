@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리자 · TEAM SALOMON</title>
+  <meta name="theme-color" content="#ffffff">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://drive.google.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+  <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});});</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <script src="assets/js/config.js?v=20261219a" defer></script>
+  <script src="assets/js/common.js?v=20261219a" defer></script>
+  <script src="assets/js/admin.js?v=20261219a" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TEAM SALOMON</a>
+    <nav>
+      <a class="navlink" href="order.html">제품 신청</a>
+      <button class="navlink" id="reloadBtn" type="button">새로고침</button>
+      <button class="navlink" id="logoutBtn" type="button">로그아웃</button>
+    </nav>
+  </header>
+
+  <main class="wide" data-tabs-scope>
+    <div class="page-head">
+      <div class="eyebrow">Athlete &amp; Community · Admin</div>
+      <h1>대시보드</h1>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="todo"></div>
+
+    <div class="tabs" role="tablist" aria-label="관리 메뉴">
+      <button class="tab" role="tab" data-tab="orders">주문 현황</button>
+      <button class="tab" role="tab" data-tab="limits">한도 현황</button>
+      <button class="tab" role="tab" data-tab="results">대회 기록</button>
+      <button class="tab" role="tab" data-tab="entries">참가 예정</button>
+      <button class="tab" role="tab" data-tab="athletes">선수 관리</button>
+      <button class="tab" role="tab" data-tab="products">제품·사진</button>
+      <button class="tab" role="tab" data-tab="settings">공지·자동 작업</button>
+    </div>
+
+    <section data-panel="orders">
+      <div class="toolbar">
+        <div class="field wide"><label class="lbl" for="oSearch">검색</label><input id="oSearch" type="search" placeholder="이름·품번·제품명·접수번호"></div>
+        <div class="field"><label class="lbl" for="oAthlete">선수</label><select id="oAthlete"></select></div>
+        <div class="field"><label class="lbl" for="oFrom">시작일</label><input id="oFrom" type="date"></div>
+        <div class="field"><label class="lbl" for="oTo">종료일</label><input id="oTo" type="date"></div>
+        <div class="field"><label class="lbl" for="oStatus">상태</label><select id="oStatus"></select></div>
+        <button class="btn small" type="button" id="oCsv">CSV 내려받기</button>
+        <a class="btn small" id="shipSheet" target="_blank" rel="noopener" hidden>출고요청서 열기 ↗</a>
+      </div>
+      <h2>신청 목록 <span class="muted" id="oCount"></span></h2>
+      <div id="oTable"></div>
+      <details class="fold"><summary>품번별 합계</summary><div id="oSummary"></div></details>
+    </section>
+
+    <section data-panel="limits">
+      <div class="toolbar">
+        <div class="field"><label class="lbl" for="lFilter">보기</label>
+          <select id="lFilter"><option value="">전체 계약</option><option value="active">진행 중 계약만</option><option value="warn">80% 이상만</option></select></div>
+        <button class="btn small" type="button" id="lCsv">CSV 내려받기</button>
+      </div>
+      <p class="muted"><span class="badge warn">주황</span> 사용률 80% 이상 · <span class="badge danger">빨강</span> 100% 초과</p>
+      <div id="lTable"></div>
+    </section>
+
+    <section data-panel="results">
+      <div class="toolbar">
+        <div class="field"><label class="lbl" for="rGroup">묶어 보기</label><select id="rGroup"><option value="race">대회별</option><option value="athlete">선수별</option></select></div>
+        <div class="field"><label class="lbl" for="rAthlete">선수</label><select id="rAthlete"></select></div>
+        <button class="btn small" type="button" id="rCsv">CSV 내려받기</button>
+      </div>
+      <div id="rTable"></div>
+    </section>
+
+    <section data-panel="entries">
+      <div class="toolbar">
+        <div class="field"><label class="lbl" for="eScope">기간</label>
+          <select id="eScope"><option value="upcoming">오늘 이후</option><option value="month">이번 달</option><option value="">전체</option></select></div>
+        <button class="btn small" type="button" id="eCsv">CSV 내려받기</button>
+      </div>
+      <div id="eList" class="list"></div>
+    </section>
+
+    <section data-panel="products">
+      <div class="notice">구한 제품 사진은 구글 드라이브 <b>[팀 살로몬 제품 이미지]</b> 폴더에 올리면 됩니다. 파일 이름을 <b>품번</b> 또는 <b>품번_컬러코드</b>로 지어 주세요.
+        예: <code>S260109SAP01.jpg</code>, <code>S260109SAP01_BLK.jpg</code>, <code>L47313700.jpg</code>. 1시간 안에 자동으로 선수 화면에 나옵니다.</div>
+      <div class="toolbar">
+        <div class="field wide"><label class="lbl" for="pSearch">검색</label><input id="pSearch" type="search" placeholder="품번·제품명·컬러"></div>
+        <div class="field"><label class="lbl" for="pFilter">보기</label>
+          <select id="pFilter"><option value="none">사진 없는 제품</option><option value="ref">참고 사진(컬러 다름)</option><option value="">전체</option><option value="unreleased">선수에게 숨김 (공식몰 미공개)</option><option value="폴더">폴더 사진</option><option value="공식몰">공식몰 사진</option></select></div>
+        <a class="btn small" id="pFolder" target="_blank" rel="noopener" hidden>이미지 폴더 열기 ↗</a>
+        <button class="btn small" type="button" id="pScan">폴더 지금 읽기</button>
+        <button class="btn small" type="button" id="pCsv">사진 필요 목록 CSV</button>
+      </div>
+      <div class="stats compact" id="pStats"></div>
+      <div id="pTable"></div>
+    </section>
+
+    <section data-panel="settings">
+      <h2>선수 공지 <span class="muted">선수 페이지 맨 위에 보입니다</span></h2>
+      <div class="toolbar"><span style="flex:1"></span><button class="btn primary small" type="button" id="addNotice">공지 쓰기</button></div>
+      <div id="nList" class="list"></div>
+      <h2>자동 작업</h2>
+      <div id="sysBox" class="list cols2"></div>
+    </section>
+
+    <section data-panel="athletes">
+      <div class="toolbar"><span style="flex:1"></span>
+        <button class="btn small" type="button" id="aCsv">CSV 내려받기</button>
+        <button class="btn primary small" type="button" id="addAthlete">선수 등록</button>
+      </div>
+      <div id="aTable"></div>
+      <h2>계약 · 지원 한도</h2>
+      <div class="toolbar"><span style="flex:1"></span><button class="btn primary small" type="button" id="addContract">계약 추가</button></div>
+      <div id="cTable"></div>
+    </section>
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>로그인 · TEAM SALOMON</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+  <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});});</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <script src="assets/js/config.js?v=20261219a" defer></script>
+  <script src="assets/js/common.js?v=20261219a" defer></script>
+  <script src="assets/js/login.js?v=20261219a" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TEAM SALOMON</a>
+    <nav><a class="navlink" href="index.html">대회 일정</a></nav>
+  </header>
+
+  <main class="narrow" data-tabs-scope>
+    <div class="page-head">
+      <div class="eyebrow">Athlete Hub</div>
+      <h1>로그인</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="로그인 유형">
+      <button class="tab" role="tab" data-tab="athlete">선수</button>
+      <button class="tab" role="tab" data-tab="admin">관리자</button>
+    </div>
+
+    <section data-panel="athlete" class="panel">
+      <form id="nameForm" novalidate>
+        <div class="field">
+          <label class="lbl" for="name">이름</label>
+          <input id="name" type="text" autocomplete="name" placeholder="이름을 입력하세요" maxlength="30" enterkeyhint="next">
+        </div>
+        <div class="err" id="nameErr" hidden></div>
+        <button class="btn primary block" type="submit">다음</button>
+      </form>
+
+      <form id="pinForm" novalidate hidden>
+        <div class="who">
+          <span id="whoName"></span>
+          <button class="linkbtn" type="button" id="changeName">이름 변경</button>
+        </div>
+        <div id="setupNotice" class="notice" hidden>처음 로그인하셨습니다. 앞으로 사용할 <b>숫자 6자리 비밀번호</b>를 정해 주세요. 이 번호는 본인 계정에서만 쓸 수 있습니다.</div>
+        <div class="field">
+          <label class="lbl" for="pin" id="pinLabel">비밀번호</label>
+          <input id="pin" class="pin" type="password" inputmode="numeric" pattern="\d*" maxlength="6" autocomplete="current-password" placeholder="••••••">
+        </div>
+        <div class="field" id="pin2Field" hidden>
+          <label class="lbl" for="pin2">비밀번호 확인</label>
+          <input id="pin2" class="pin" type="password" inputmode="numeric" pattern="\d*" maxlength="6" autocomplete="new-password" placeholder="••••••">
+          <div class="hint">같은 숫자 반복(000000)과 연속 숫자(123456)는 사용할 수 없습니다.</div>
+        </div>
+        <div class="err" id="pinErr" hidden></div>
+        <button class="btn primary block" type="submit" id="pinSubmit">로그인</button>
+      </form>
+      <p class="muted foot">비밀번호를 잊었거나 5회 틀려 잠겼다면 애슬릿&amp;커뮤니티팀 담당자에게 초기화를 요청하세요.</p>
+    </section>
+
+    <section data-panel="admin" class="panel">
+      <form id="adminForm" novalidate>
+        <div class="field">
+          <label class="lbl" for="adminPw">관리자 비밀번호</label>
+          <input id="adminPw" type="password" autocomplete="current-password">
+        </div>
+        <div class="err" id="adminErr" hidden></div>
+        <button class="btn primary block" type="submit">로그인</button>
+      </form>
+    </section>
+
+    <label class="check remember" for="remember"><input id="remember" type="checkbox" checked> 이 기기에서 로그인 유지 (6시간)</label>
+    <p class="muted">공용 PC에서는 체크를 해제하세요. 창을 닫으면 로그아웃됩니다.</p>
+  </main>
+</body>
+</html>
