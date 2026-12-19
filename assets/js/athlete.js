@@ -69,8 +69,8 @@
   }
 
   // ── 주문 내역 (접수번호별로 묶음) ──
-  var STATUS_BADGE = { '요청': '', '출고': 'accent', '수령': 'ok', '취소': 'danger' };
-  var STATUS_LABEL = { '요청': '접수됨', '출고': '배송 중', '수령': '수령 완료', '취소': '취소' };
+  var STATUS_BADGE = { '요청': '', '출고': 'accent', '수령': 'ok', '취소': 'danger', '교환': '', '반품': '' };
+  var STATUS_LABEL = { '요청': '접수됨', '출고': '배송 중', '수령': '수령 완료', '취소': '취소', '교환': '교환함', '반품': '반품함' };
   var FLOW = ['접수', '출고', '수령'];
   /** 송장이 있으면 배송 중으로 */
   function stOf(o) { return o.status === '요청' && o.tracking ? '출고' : o.status; }
@@ -107,11 +107,14 @@
       track ? h('div', { class: 'track' }, h('span', null, (track.courier || '택배') + ' ' + track.tracking),
         h('a', { href: TS.trackingUrl(track.courier, track.tracking), target: '_blank', rel: 'noopener noreferrer' }, '배송 조회 ↗')) : null,
       h('ul', { class: 'lines' }, g.items.map(function (o) {
+        var rq = returnOf(o.itemId);
         return h('li', { class: o.status === '취소' && one !== '취소' ? 'dim' : '' },
           h('div', { class: 'cart-item' }, TS.thumb(o.img, 'sm', o.name, false, true),
-            h('div', null, h('b', null, o.name), h('div', { class: 'muted' }, [o.code, o.color + ' / ' + o.size, o.qty + '개'].join(' · ')))),
+            h('div', null, h('b', null, o.name), h('div', { class: 'muted' }, [o.code, o.color + ' / ' + o.size, o.qty + '개'].join(' · ')),
+              rq ? returnNote(rq) : null)),
           h('div', { class: 'r' }, TS.won(o.price * o.qty),
-            !one ? h('span', { class: 'badge ' + (STATUS_BADGE[stOf(o)] || '') }, STATUS_LABEL[stOf(o)] || o.status) : null));
+            !one ? h('span', { class: 'badge ' + (STATUS_BADGE[stOf(o)] || '') }, STATUS_LABEL[stOf(o)] || o.status) : null,
+            canReturn(o, rq) ? h('button', { class: 'btn small ghost', type: 'button', onclick: function (e) { askReturn(o, e.currentTarget); } }, '교환·반품') : null));
       })),
       h('div', { class: 'row foot-row' },
         h('span', { class: 'badge ' + (g.items[0].supportType === '지원' ? 'dark' : '') }, g.items[0].supportType || '—'),
@@ -122,6 +125,71 @@
         waiting ? h('button', { class: 'btn small primary', type: 'button', onclick: function (e) { confirmReceived(g, e.currentTarget); } }, '받았어요') : null)
     );
   }
+  // ── 교환·반품 ──
+  var RT_LABEL = { '요청': '요청함 · 확인 중', '승인': '승인됨', '완료': '처리 완료', '거절': '거절됨', '취소': '요청 취소' };
+  var RT_BADGE = { '요청': 'warn', '승인': 'accent', '완료': 'ok', '거절': 'danger', '취소': '' };
+  /** 이 제품의 가장 최근 교환·반품 요청 */
+  function returnOf(itemId) {
+    var list = (data.returns || []).filter(function (r) { return r.itemId === itemId; });
+    list.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    return list[0] || null;
+  }
+  function canReturn(o, rq) {
+    var st = stOf(o);
+    if (st !== '출고' && st !== '수령') return false;
+    if (rq && (rq.status === '요청' || rq.status === '승인')) return false;
+    var base = String(o.receivedConfirmedAt || o.shippedAt || o.date).slice(0, 10);
+    return (Date.parse(TS.todayKST()) - Date.parse(base)) / 864e5 <= (data.returnDays || 30);
+  }
+  function returnNote(rq) {
+    if (rq.status === '취소') return null;
+    var what = rq.type === '교환' ? rq.curSize + ' → ' + rq.size + ' 교환' : '반품';
+    return h('div', { class: 'rt-note' },
+      h('span', { class: 'badge ' + (RT_BADGE[rq.status] || '') }, what + ' ' + (RT_LABEL[rq.status] || rq.status)),
+      rq.guide ? h('div', { class: 'muted' }, (rq.status === '거절' ? '사유: ' : '안내: ') + rq.guide) : null,
+      rq.newOrderNo ? h('div', { class: 'muted' }, '교환 제품 접수번호 ' + rq.newOrderNo) : null,
+      rq.status === '요청' ? h('button', { class: 'linkish', type: 'button', onclick: function (e) { cancelReturn(rq, e.currentTarget); } }, '요청 취소') : null);
+  }
+  function askReturn(o, btn) {
+    btn.disabled = true;
+    TS.api('returnSizes', { itemId: o.itemId }).then(function (res) {
+      btn.disabled = false;
+      var sizes = res.sizes || [];
+      var types = sizes.length ? [{ value: '교환', label: '사이즈 교환' }, { value: '반품', label: '반품' }] : [{ value: '반품', label: '반품' }];
+      return TS.modalForm({
+        title: '교환·반품 신청',
+        intro: o.name + ' · ' + o.color + ' / ' + o.size + ' · ' + o.qty + '개' + (sizes.length ? '' : ' — 지금 바꿀 수 있는 다른 사이즈 재고가 없어 반품만 신청할 수 있어요.'),
+        submitLabel: '신청',
+        fields: [
+          { name: 'type', label: '종류', type: 'select', options: types, value: types[0].value },
+          { name: 'size', label: '바꿀 사이즈 (교환일 때)', type: 'select', options: [{ value: '', label: sizes.length ? '선택' : '없음' }].concat(sizes.map(function (z) { return { value: z, label: z }; })),
+            validate: function () { return ''; } },
+          { name: 'reason', label: '사유', type: 'select', options: data.returnReasons || ['사이즈가 맞지 않음', '제품 불량', '다른 제품이 옴', '기타'] },
+          { name: 'memo', label: '메모 (선택)', type: 'textarea', hint: '불량이면 어디가 어떤지 적어 주세요.' }
+        ],
+        onSubmit: function (v) {
+          if (v.type === '교환' && !v.size) return Promise.reject(new Error('바꿀 사이즈를 고르세요.'));
+          if (v.reason === '기타' && !v.memo) return Promise.reject(new Error('기타 사유를 메모에 적어 주세요.'));
+          return TS.api('requestReturn', { itemId: o.itemId, type: v.type, size: v.type === '교환' ? v.size : '', reason: v.reason, memo: v.memo });
+        }
+      });
+    }).then(function (r) {
+      if (r) { TS.toast('신청했습니다 ✓ 담당자가 확인 후 안내드려요'); load(true); }
+    }).catch(function (e) {
+      btn.disabled = false;
+      if (/알 수 없는 요청/.test(e.message)) TS.toast('서버가 아직 예전 버전입니다. 담당자에게 알려 주세요.', true);
+      else handleErr(e);
+    });
+  }
+  function cancelReturn(rq, btn) {
+    TS.ask('교환·반품 요청을 취소할까요?', '취소한 뒤에도 다시 신청할 수 있어요.', '요청 취소', true).then(function (ok) {
+      if (!ok) return;
+      btn.disabled = true;
+      TS.api('cancelReturn', { id: rq.id }).then(function () { TS.toast('요청을 취소했습니다'); load(true); })
+        .catch(function (e) { btn.disabled = false; handleErr(e); });
+    });
+  }
+
   function confirmReceived(g, btn) {
     TS.ask('제품을 모두 받으셨나요?', g.no + ' 신청이 "수령 완료"로 바뀝니다.', '네, 받았어요').then(function (ok) { if (ok) doConfirm(g, btn); });
   }

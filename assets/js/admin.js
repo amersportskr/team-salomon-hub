@@ -37,7 +37,7 @@
   }
   /** 한 구역에서 오류가 나도 나머지 구역은 그대로 보이게, 오류난 구역에는 원인을 적습니다. */
   function renderAll() {
-    [[renderStats, '#stats'], [renderTodo, '#todo'], [renderOrders, '#oTable'], [renderLimits, '#lTable'], [renderResults, '#rTable'], [renderEntries, '#eList'],
+    [[renderStats, '#stats'], [renderTodo, '#todo'], [renderOrders, '#oTable'], [renderReturns, '#rtTable'], [renderLimits, '#lTable'], [renderResults, '#rTable'], [renderEntries, '#eList'],
      [renderAthletes, '#aTable'], [renderContracts, '#cTable'], [renderNotices, '#nList'], [renderSys, '#sysBox']].forEach(function (x) {
       try { x[0](); } catch (e) {
         console.error(e);
@@ -93,6 +93,8 @@
     var over = {}; D.contracts.forEach(function (c) { if (c.rate > 1 && c.end >= today) over[c.athleteId] = true; });
     var neverIn = D.athletes.filter(function (a) { return a.status !== '비활성' && !a.passwordSet; });
     var noResult = D.entries.filter(function (e) { return e.date < today && daysSince(e.date) <= 60 && !D.results.some(function (r) { return r.athleteId === e.athleteId && r.date === e.date; }); });
+    var rtOpen = (D.returns || []).filter(function (r) { return r.status === '요청'; });
+    if (rtOpen.length) items.push(['교환·반품 요청', rtOpen.length + '건', 'returns', function () { $('#rtStatus').value = 'open'; }, true]);
     if (fresh.length) items.push(['출고 전 신청', fresh.length + '건', 'orders', function () { $('#oStatus').value = '요청'; }]);
     if (notSynced.length) items.push(['출고요청서 미반영', notSynced.length + '건', 'settings', null, true]);
     if (old.length) items.push(['2주 넘게 미수령', old.length + '건', 'orders', function () { $('#oStatus').value = ''; $('#oTo').value = shiftDate(today, -14); }, true]);
@@ -157,8 +159,8 @@
     ], rows, { rowClass: function (r) { return (r.status === '취소' ? 'dim ' : '') + (r.orderNo !== prevNo ? 'group-start' : ''); } }));
   }
   /** 상태는 보기만 합니다. 수령은 선수가 [받았어요]로, 취소는 선수가 [신청 취소]로, 출고는 송장 입력 또는 물류의 "출고완료"로 바뀝니다. */
-  var STATUS_BADGE = { '요청': 'warn', '출고': 'accent', '수령': 'ok', '취소': 'danger' };
-  var STATUS_LABEL = { '요청': '출고 전', '출고': '배송 중', '수령': '수령 완료', '취소': '취소' };
+  var STATUS_BADGE = { '요청': 'warn', '출고': 'accent', '수령': 'ok', '취소': 'danger', '교환': '', '반품': '' };
+  var STATUS_LABEL = { '요청': '출고 전', '출고': '배송 중', '수령': '수령 완료', '취소': '취소', '교환': '교환함', '반품': '반품함' };
   function statusSelect(o) {
     var st = o.status === '요청' && o.tracking ? '출고' : o.status;
     if (st === '요청' && /확정 예정/.test(o.green || '')) return h('span', { class: 'badge accent', title: o.green }, '초록 확인 · ' + (o.green.match(/→ (\S+ \S+)/) || ['', ''])[1].slice(5) + ' 확정');
@@ -184,6 +186,51 @@
       ['주문일', '접수번호', '선수ID', '신청자', '품번', '제품명', '컬러', '컬러코드', '사이즈', '수량', '정상가', '소계', '지원/구매', '상태', '수령인', '연락처', '주소', '우편번호', '배송방법', '택배사', '송장번호', '요청메모', '관리자메모'],
       filteredOrders().map(function (o) { return [o.date, o.orderNo, o.athleteId, o.applicant, o.code, o.name, o.color, o.colorCode, o.size, o.qty, o.price, o.qty * o.price, o.supportType, o.status, o.recipient, o.phone, o.address, o.zip, o.method, o.courier, o.tracking, o.memo, o.adminMemo]; }));
   });
+
+  // ── 교환·반품 ──
+  var RT_BADGE = { '요청': 'warn', '승인': 'accent', '완료': 'ok', '거절': 'danger', '취소': '' };
+  var RT_LABEL = { '요청': '요청', '승인': '승인 · 회수 대기', '완료': '완료', '거절': '거절', '취소': '선수 취소' };
+  $('#rtStatus').addEventListener('change', renderReturns);
+  function renderReturns() {
+    var f = $('#rtStatus').value;
+    var rows = (D.returns || []).filter(function (r) { return f === 'open' ? (r.status === '요청' || r.status === '승인') : (!f || r.status === f); })
+      .sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    TS.clear($('#rtTable')).appendChild(table([
+      { label: '요청일', get: function (r) { return r.date; } },
+      { label: '선수', get: function (r) { return r.applicant || nameOf(r.athleteId); } },
+      { label: '제품', get: function (r) { return h('div', null, h('b', null, r.name || r.code || '—'), h('div', { class: 'muted' }, [r.code, r.color, r.curSize, r.qty ? r.qty + '개' : ''].filter(Boolean).join(' · '))); } },
+      { label: '종류', get: function (r) { return r.type === '교환' ? '교환 → ' + r.size : '반품'; } },
+      { label: '사유', get: function (r) { return r.reason + (r.memo ? ' — ' + r.memo : ''); } },
+      { label: '상태', get: function (r) {
+        return h('div', null, h('span', { class: 'badge ' + (RT_BADGE[r.status] || '') }, RT_LABEL[r.status] || r.status),
+          r.guide ? h('div', { class: 'muted' }, r.guide) : null, r.newOrderNo ? h('div', { class: 'muted' }, '교환 출고 ' + r.newOrderNo) : null);
+      } },
+      { label: '처리', get: function (r) {
+        if (r.status === '요청') return h('div', { class: 'form-actions' },
+          h('button', { class: 'btn small primary', type: 'button', onclick: function () { processReturn(r, '승인'); } }, '승인'),
+          h('button', { class: 'btn small ghost danger', type: 'button', onclick: function () { processReturn(r, '거절'); } }, '거절'));
+        if (r.status === '승인') return h('button', { class: 'btn small', type: 'button', onclick: function () { processReturn(r, '완료'); } }, '회수 완료');
+        return '';
+      } }
+    ], rows, { empty: f === 'open' ? '처리할 교환·반품 요청이 없습니다.' : '해당하는 요청이 없습니다.' }));
+  }
+  function processReturn(r, action) {
+    var who = (r.applicant || nameOf(r.athleteId)) + ' · ' + (r.name || r.code) + ' ' + (r.type === '교환' ? r.curSize + ' → ' + r.size + ' 교환' : '반품');
+    if (action === '완료') {
+      TS.ask('회수 완료로 바꿀까요?', who + '\n선수가 보낸 제품을 받았을 때 눌러 주세요.' + (r.type === '반품' ? ' 지원 한도 사용액에서 빠집니다.' : ''), '회수 완료').then(function (ok) {
+        if (ok) TS.api('processReturn', { id: r.id, action: '완료' }).then(function () { TS.toast('회수 완료로 바꿨습니다 ✓'); load(true); }).catch(function (e) { if (!TS.handleAuth(e)) TS.toast(e.message, true); });
+      });
+      return;
+    }
+    TS.modalForm({
+      title: (action === '승인' ? '승인' : '거절') + ' · ' + r.type,
+      intro: who + (action === '승인' && r.type === '교환' ? ' — 승인하면 ' + r.size + ' 사이즈 출고 신청이 자동으로 생깁니다.' : ''),
+      submitLabel: action,
+      fields: [{ name: 'note', label: action === '승인' ? '선수에게 보낼 회수 안내' : '거절 사유 (선수에게 보임)', type: 'textarea', required: action === '거절',
+                 value: action === '승인' ? '받으신 제품을 택(Tag)과 포장 그대로 담아 주세요. 회수 방법은 담당자가 따로 연락드립니다.' : '' }],
+      onSubmit: function (v) { return TS.api('processReturn', { id: r.id, action: action, note: v.note }); }
+    }).then(function (res) { if (res) { TS.toast(action === '승인' ? '승인했습니다 ✓ 선수에게 안내 메일이 갑니다' : '거절했습니다'); load(true); } });
+  }
 
   // ── 한도 현황 ──
   $('#lFilter').addEventListener('change', renderLimits);

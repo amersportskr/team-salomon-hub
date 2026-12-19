@@ -8,12 +8,12 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://drive.google.com">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219b">
   <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});});</script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
-  <script src="assets/js/config.js?v=20261219a" defer></script>
-  <script src="assets/js/common.js?v=20261219a" defer></script>
-  <script src="assets/js/admin.js?v=20261219a" defer></script>
+  <script src="assets/js/config.js?v=20261219b" defer></script>
+  <script src="assets/js/common.js?v=20261219b" defer></script>
+  <script src="assets/js/admin.js?v=20261219b" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -35,6 +35,7 @@
 
     <div class="tabs" role="tablist" aria-label="관리 메뉴">
       <button class="tab" role="tab" data-tab="orders">주문 현황</button>
+      <button class="tab" role="tab" data-tab="returns">교환·반품</button>
       <button class="tab" role="tab" data-tab="limits">한도 현황</button>
       <button class="tab" role="tab" data-tab="results">대회 기록</button>
       <button class="tab" role="tab" data-tab="entries">참가 예정</button>
@@ -56,6 +57,15 @@
       <h2>신청 목록 <span class="muted" id="oCount"></span></h2>
       <div id="oTable"></div>
       <details class="fold"><summary>품번별 합계</summary><div id="oSummary"></div></details>
+    </section>
+
+    <section data-panel="returns">
+      <div class="toolbar">
+        <div class="field"><label class="lbl" for="rtStatus">보기</label>
+          <select id="rtStatus"><option value="open">처리할 것 (요청·회수 대기)</option><option value="">전체</option><option value="요청">요청</option><option value="승인">승인 (회수 대기)</option><option value="완료">완료</option><option value="거절">거절</option></select></div>
+      </div>
+      <p class="muted">교환을 승인하면 새 사이즈로 출고 신청이 자동으로 생기고, 원드라이브 출고요청서에도 적힙니다(한도에서 다시 빼지 않음). 받은 제품이 회수되면 [회수 완료]를 눌러 주세요. 반품 회수 완료 시 지원 한도 사용액에서 빠집니다.</p>
+      <div id="rtTable"></div>
     </section>
 
     <section data-panel="limits">
