@@ -424,3 +424,5 @@ td .cell-actions .btn.small { height: 28px; padding: 0 8px; font-size: 12px; }
 .rt-note { margin-top: 6px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .rt-note .badge { align-self: flex-start; }
 .linkish { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; font: inherit; font-size: 12px; cursor: pointer; align-self: flex-start; }
+.rt-warn { color: #c2410c; font-weight: 600; }
+.btn.danger-text { color: #b42318; }
