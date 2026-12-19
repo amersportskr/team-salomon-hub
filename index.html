@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>대회 일정 · TEAM SALOMON</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+  <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});});</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <script src="assets/js/config.js?v=20261219a" defer></script>
+  <script src="assets/js/common.js?v=20261219a" defer></script>
+  <script src="assets/js/races.js?v=20261219a" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TEAM SALOMON</a>
+    <nav>
+      <a class="navlink" href="order.html">제품 신청</a>
+      <a class="btn small primary" id="loginBtn" href="login.html">로그인</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Race Calendar</div>
+      <h1>대회 일정</h1>
+      <span class="updated" id="updated">마지막 업데이트: —</span>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="지역">
+      <button class="tab" role="tab" data-tab="domestic">국내</button>
+      <button class="tab" role="tab" data-tab="overseas">해외</button>
+    </div>
+    <div class="race-tools">
+      <input id="raceSearch" type="search" placeholder="대회 이름·지역 검색" aria-label="대회 검색" autocomplete="off">
+    </div>
+    <div class="chips" role="group" aria-label="종목 필터">
+      <button class="chip" data-type="all" aria-pressed="true">전체</button>
+      <button class="chip" data-type="trail" aria-pressed="false">트레일러닝</button>
+      <button class="chip" data-type="road" aria-pressed="false">로드러닝</button>
+      <button class="chip" data-type="open" aria-pressed="false">접수 중</button>
+    </div>
+    <div id="raceList" class="race-list"></div>
+  </main>
+</body>
+</html>

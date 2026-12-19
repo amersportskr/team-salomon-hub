@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>내 페이지 · TEAM SALOMON</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://drive.google.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+  <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});});</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <script src="assets/js/config.js?v=20261219a" defer></script>
+  <script src="assets/js/common.js?v=20261219a" defer></script>
+  <script src="assets/js/athlete.js?v=20261219a" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TEAM SALOMON</a>
+    <nav>
+      <a class="navlink" href="index.html">대회 일정</a>
+      <a class="navlink" href="order.html">제품 신청</a>
+      <button class="navlink" id="logoutBtn" type="button">로그아웃</button>
+    </nav>
+  </header>
+
+  <main data-tabs-scope>
+    <div class="page-head head-row">
+      <div>
+        <div class="eyebrow">My Page</div>
+        <h1 id="hello">내 페이지</h1>
+        <div class="muted" id="subline"></div>
+      </div>
+      <a class="btn accent" href="order.html">제품 신청하기</a>
+    </div>
+    <div id="notices"></div>
+    <div class="stats" id="summary"></div>
+
+    <div class="tabs" role="tablist" aria-label="내 정보">
+      <button class="tab" role="tab" data-tab="orders">주문 내역</button>
+      <button class="tab" role="tab" data-tab="limits">잔여 한도</button>
+      <button class="tab" role="tab" data-tab="results">대회 기록</button>
+      <button class="tab" role="tab" data-tab="entries">참가 예정 대회</button>
+      <button class="tab" role="tab" data-tab="profile">내 정보</button>
+    </div>
+
+    <section data-panel="orders"><div id="ordersBox" class="list"></div></section>
+    <section data-panel="limits"><div id="limitsBox" class="list cols2"></div></section>
+    <section data-panel="results">
+      <div class="toolbar"><span style="flex:1"></span><button class="btn primary small" id="addResult" type="button">기록 추가</button></div>
+      <div id="resultsBox" class="list cols2"></div>
+    </section>
+    <section data-panel="entries">
+      <div class="toolbar"><span style="flex:1"></span>
+        <button class="btn ghost small" id="addEntryFromList" type="button">대회 목록에서 추가</button>
+        <button class="btn primary small" id="addEntry" type="button">직접 입력</button>
+      </div>
+      <div id="entriesBox"></div>
+    </section>
+    <section data-panel="profile">
+      <div class="list cols2">
+        <form class="card" id="profileForm" novalidate>
+          <div class="title">연락처 · 기본 배송지 · 알림</div>
+          <p class="muted">제품 신청서에 자동으로 채워집니다. 다른 휴대폰·PC에서도 같아요.</p>
+          <div class="field"><label class="lbl" for="pfPhone">연락처</label><input id="pfPhone" type="tel" maxlength="20" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel"></div>
+          <div class="field"><label class="lbl" for="pfZip">기본 배송지</label>
+            <div class="addr-row"><input id="pfZip" type="text" maxlength="10" placeholder="우편번호" inputmode="numeric" autocomplete="postal-code"><button class="btn" type="button" id="pfFind">주소 검색</button></div></div>
+          <div class="field"><input id="pfAddr" type="text" maxlength="200" placeholder="주소 (상세 주소까지)" aria-label="기본 배송지 주소" autocomplete="street-address"></div>
+          <div class="field"><label class="lbl" for="pfEmail">이메일 (출고 알림)</label><input id="pfEmail" type="email" maxlength="120" placeholder="name@example.com" inputmode="email" autocomplete="email"></div>
+          <label class="check" for="pfNotify"><input id="pfNotify" type="checkbox" checked> 제품이 출고되거나 송장번호가 나오면 메일로 알려 주세요</label>
+          <div class="err" hidden></div>
+          <div class="form-actions"><button class="btn primary" type="submit">저장</button></div>
+        </form>
+        <form class="card" id="pinForm" novalidate>
+          <div class="title">비밀번호 변경</div>
+          <p class="muted">숫자 6자리. 같은 숫자 반복(000000)·연속 숫자(123456)는 쓸 수 없습니다.</p>
+          <div class="field"><label class="lbl" for="pinNow">지금 비밀번호</label><input id="pinNow" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password"></div>
+          <div class="field"><label class="lbl" for="pinNew">새 비밀번호</label><input id="pinNew" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+          <div class="field"><label class="lbl" for="pinNew2">새 비밀번호 확인</label><input id="pinNew2" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password"></div>
+          <div class="err" hidden></div>
+          <div class="form-actions"><button class="btn primary" type="submit">변경</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

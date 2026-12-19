@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>제품 출고 신청 · TEAM SALOMON</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://t1.kakaocdn.net">
+  <link rel="preconnect" href="https://drive.google.com">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261219a">
+  <script>['pageswap','pagereveal'].forEach(function(t){addEventListener(t,function(e){var v=e.viewTransition;if(v){v.ready.catch(function(){});v.finished.catch(function(){});}});});</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
+  <script src="assets/js/config.js?v=20261219a" defer></script>
+  <script src="assets/js/common.js?v=20261219a" defer></script>
+  <script src="assets/js/search-ko.js?v=20261219a" defer></script>
+  <script src="assets/js/order.js?v=20261219a" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">TEAM SALOMON</a>
+    <nav><a class="navlink" href="index.html">대회 일정</a><a class="btn small primary" id="loginBtn" href="login.html">로그인</a></nav>
+  </header>
+
+  <main class="medium">
+    <div class="page-head">
+      <div class="eyebrow">Product Request · TEAM SALOMON</div>
+      <h1>제품 출고 신청</h1>
+    </div>
+    <ol class="steps" aria-label="신청 단계">
+      <li data-for="1">선수 선택</li><li data-for="2">제품 선택</li><li data-for="3">배송 정보</li><li data-for="4">최종 확인</li>
+    </ol>
+    <div id="draftNote" class="notice row" hidden><span>작성 중이던 신청서를 불러왔습니다.</span><button class="linkbtn" type="button" id="resetDraft">처음부터 다시 쓰기</button></div>
+    <div id="loading" class="skel-form" aria-label="불러오는 중"><i></i><i></i><i></i></div>
+
+    <!-- 1. 선수 선택 (관리자 대리 신청일 때만) -->
+    <form id="step1" data-step="1" hidden novalidate>
+      <h2>선수 선택</h2>
+      <div class="notice row"><span><b>관리자 계정</b>으로 로그인되어 있어 선수를 골라 대신 신청합니다.</span><button class="linkbtn" type="button" id="adminLogout">로그아웃</button></div>
+      <div class="field">
+        <label class="lbl" for="athleteSel">선수 이름<span class="req">*</span></label>
+        <select id="athleteSel"></select>
+      </div>
+      <div class="err" hidden></div>
+      <div class="form-actions"><button class="btn primary" type="submit">다음</button></div>
+    </form>
+
+    <!-- 2. 제품 선택 -->
+    <form id="step2" data-step="2" hidden novalidate>
+      <div id="meBox" class="me-strip" hidden></div>
+      <div class="field">
+        <span class="lbl">지원 / 구매<span class="req">*</span></span>
+        <div class="chips seg" id="supportChips" role="radiogroup" aria-label="지원 구매 구분" style="margin:4px 0 0"></div>
+        <div class="hint" id="supportHint">"지원"으로 신청한 제품의 정상가가 계약 지원 한도에서 차감됩니다.</div>
+      </div>
+      <div id="recentBox" hidden></div>
+      <div class="item-line">
+        <div class="field combo" style="margin:0"><label class="lbl" for="pName">제품 검색</label>
+          <input id="pName" type="search" placeholder="예: 스피드크로스, 울트라 블랙, 양말, 품번" autocomplete="off" enterkeyhint="search"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="pList">
+          <ul id="pList" class="combo-list" role="listbox" hidden></ul></div>
+        <div id="picker" hidden>
+          <div id="pPreview" class="preview"></div>
+          <div class="pick-title" id="pTitle"></div>
+          <div class="field"><span class="lbl">컬러</span><div class="opt-chips" id="pColor" role="radiogroup" aria-label="컬러"></div></div>
+          <div class="field"><span class="lbl">사이즈</span><div class="opt-chips" id="pSize" role="radiogroup" aria-label="사이즈"></div></div>
+          <div class="grid2">
+            <div><label class="lbl" for="pQty">수량</label>
+              <div class="stepper"><button type="button" data-qty="-1" aria-label="수량 줄이기">−</button>
+                <input id="pQty" type="number" min="1" max="99" value="1" inputmode="numeric">
+                <button type="button" data-qty="1" aria-label="수량 늘리기">+</button></div></div>
+            <div style="display:flex;align-items:end"><button class="btn primary block" id="addItem" type="button">+ 담기</button></div>
+          </div>
+        </div>
+        <div class="hint" id="pInfo">한글로 검색해도 됩니다. 추천 목록에서 고르면 사진·컬러·사이즈가 나옵니다.</div>
+      </div>
+      <div id="cart"></div>
+      <div id="limitBar" hidden></div>
+      <div class="err" hidden></div>
+      <div class="form-actions sticky-actions"><button class="btn ghost" type="button" data-prev id="prev2">이전</button><button class="btn primary" type="submit" id="next2">다음 · 배송 정보</button></div>
+    </form>
+
+    <!-- 3. 배송 정보 -->
+    <form id="step3" data-step="3" hidden novalidate>
+      <h2>배송 정보</h2>
+      <div class="grid2">
+        <div class="field"><label class="lbl" for="recipient">수령인<span class="req">*</span></label><input id="recipient" type="text" maxlength="40" autocomplete="name"></div>
+        <div class="field"><label class="lbl" for="phone">연락처<span class="req">*</span></label><input id="phone" type="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="tel" inputmode="tel"></div>
+      </div>
+      <div class="field">
+        <span class="lbl">배송 방법<span class="req">*</span></span>
+        <div class="chips" id="methodChips" role="radiogroup" aria-label="배송 방법" style="margin:4px 0 0"></div>
+      </div>
+      <div id="addrBox">
+        <div class="field">
+          <label class="lbl" for="zip">주소<span class="req">*</span></label>
+          <div class="addr-row">
+            <input id="zip" type="text" maxlength="10" inputmode="numeric" autocomplete="postal-code" placeholder="우편번호">
+            <button class="btn" type="button" id="findAddr">주소 검색</button>
+          </div>
+        </div>
+        <div class="field"><input id="address" type="text" maxlength="160" autocomplete="street-address" placeholder="도로명 주소" aria-label="도로명 주소"></div>
+        <div class="field"><input id="address2" type="text" maxlength="60" autocomplete="address-line2" placeholder="상세 주소 (동·호수)" aria-label="상세 주소"></div>
+        <label class="check" for="saveAddr" id="saveAddrBox" hidden><input id="saveAddr" type="checkbox"> 이 주소를 내 기본 배송지로 저장</label>
+      </div>
+      <div class="field"><label class="lbl" for="memo">요청 메모</label><textarea id="memo" maxlength="300" placeholder="필요 일자, 대회명 등"></textarea></div>
+      <div class="err" hidden></div>
+      <div class="form-actions"><button class="btn ghost" type="button" data-prev>이전</button><button class="btn primary" type="submit">다음 · 최종 확인</button></div>
+    </form>
+
+    <!-- 4. 최종 확인 -->
+    <form id="step4" data-step="4" hidden novalidate>
+      <h2>최종 확인</h2>
+      <div id="review"></div>
+      <div class="err" hidden></div>
+      <div class="form-actions"><button class="btn ghost" type="button" data-prev>이전</button><button class="btn accent" type="submit" id="submitBtn">신청서 제출</button></div>
+    </form>
+
+    <!-- 완료 -->
+    <section id="done" hidden>
+      <div class="done-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-15"/></svg></div>
+      <h2 style="text-align:center;margin-top:12px">신청이 접수되었습니다</h2>
+      <div class="card">
+        <div class="muted">접수 번호</div>
+        <div class="title" id="orderNo" style="font-size:22px">—</div>
+        <p class="muted" id="doneText">담당자 확인 후 출고됩니다.</p>
+        <ul class="lines review-items" id="doneItems"></ul>
+      </div>
+      <div class="form-actions">
+        <a class="btn" id="myOrders" href="athlete.html#orders" hidden>내 주문 내역 보기</a>
+        <button class="btn primary" type="button" id="newBtn">새 신청서 작성</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
