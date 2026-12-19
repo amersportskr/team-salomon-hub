@@ -417,7 +417,7 @@
     var payload = {
       athleteId: athleteId(), supportType: state.supportType,
       items: state.items.map(function (i) { return { code: i.p.code, color: i.p.color, size: i.p.size, qty: i.qty }; }),
-      shipping: ship, memo: $('#memo').value.trim(),
+      shipping: ship, memo: $('#memo').value.trim(), requestId: state.requestId || (state.requestId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10)),
       saveAddress: isAthlete && needsAddress() && !$('#saveAddrBox').hidden && $('#saveAddr').checked
     };
     TS.api('submitOrder', payload).then(function (r) {
@@ -435,11 +435,13 @@
   function refreshProducts() {
     Promise.all([TS.cached('products', { fresh: 0 }), namesP]).then(function (x) {
       var list = state.products = TSSearch.prepare(TS.expandProducts(x[0]), x[1], CFG.HIDE_SEASONS);
-      state.items = state.items.filter(function (it) {                   // 담은 제품을 새 목록으로 교체 (없어진 건 빼기)
+      var gone = [];
+      state.items = state.items.filter(function (it) {                   // 담은 제품을 새 목록으로 교체 (없어진 건 빼고 알려 주기)
         var p = list.filter(function (x) { return x.code === it.p.code && x.color === it.p.color && x.size === it.p.size; })[0];
-        if (p) it.p = p;
+        if (p) it.p = p; else gone.push(it.p.name + ' ' + it.p.color + '/' + it.p.size);
         return !!p;
       });
+      if (gone.length) { goneNotice(gone); saveDraft(); }
       if (state.picked) showPicker();
       if (state.step === 2) renderCart();
     }).catch(function () {});
@@ -464,35 +466,51 @@
   // ── 작성 중 내용 보관 (새로고침하거나 다른 화면에 다녀와도 그대로) ──
   var draftTimer;
   function saveDraftSoon() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 300); }
+  // 담은 제품은 이 기기(localStorage)에도 계정별로 따로 보관합니다 → 탭을 닫거나, 휴대폰이 화면을 새로 불러오거나,
+  // 로그인이 끊겨 다시 들어와도 장바구니가 남아 있습니다. (주소·연락처는 개인정보라 이 탭(sessionStorage)에만)
+  var CART_KEY = 'ts_cart_', CART_DAYS = 3;
+  function who() { return isAthlete ? 'a:' + (state.me && state.me.profile.id) : 'admin'; }
+  function itemsOut() { return state.items.map(function (i) { return { code: i.p.code, name: i.p.name, color: i.p.color, size: i.p.size, qty: i.qty }; }); }
   function saveDraft() {
     if (!state.products.length || !state.step) return;
     TS.store.set(TS.store.session, DRAFT_KEY, {
-      who: isAthlete ? 'a:' + (state.me && state.me.profile.id) : 'admin', athleteId: isAthlete ? '' : $('#athleteSel').value,
+      who: who(), athleteId: isAthlete ? '' : $('#athleteSel').value,
       supportType: state.supportType, method: state.method,
-      items: state.items.map(function (i) { return { code: i.p.code, name: i.p.name, color: i.p.color, size: i.p.size, qty: i.qty }; }),
+      items: itemsOut(),
       ship: { recipient: $('#recipient').value, phone: $('#phone').value, zip: $('#zip').value, address: $('#address').value, address2: $('#address2').value },
       memo: $('#memo').value
     });
+    if (state.items.length) TS.store.set(TS.store.local, CART_KEY + who(), { at: Date.now(), athleteId: isAthlete ? '' : $('#athleteSel').value, supportType: state.supportType, items: itemsOut() });
+    else TS.store.del(TS.store.local, CART_KEY + who());
   }
-  function clearDraft() { TS.store.del(TS.store.session, DRAFT_KEY); }
+  function clearDraft() { TS.store.del(TS.store.session, DRAFT_KEY); TS.store.del(TS.store.local, CART_KEY + who()); }
   function restoreDraft() {
     var d = TS.store.get(TS.store.session, DRAFT_KEY);
-    if (!d || !(d.items && d.items.length)) return false;
-    if (d.who && d.who !== (isAthlete ? 'a:' + state.me.profile.id : 'admin')) { clearDraft(); return false; }   // 다른 계정의 작성 중 내용
-    var missing = 0;
+    if (d && d.who && d.who !== who()) { TS.store.del(TS.store.session, DRAFT_KEY); d = null; }   // 다른 계정의 작성 중 내용
+    if (!d || !(d.items && d.items.length)) {
+      var c = TS.store.get(TS.store.local, CART_KEY + who());                                       // 이 기기에 보관한 장바구니
+      if (c && c.at > Date.now() - CART_DAYS * 864e5 && c.items && c.items.length) d = { items: c.items, athleteId: c.athleteId, supportType: c.supportType };
+      else { if (c) TS.store.del(TS.store.local, CART_KEY + who()); return false; }
+    }
+    var gone = [];
     d.items.forEach(function (x) {
-      var p = state.products.filter(function (p) { return p.code === x.code && p.name === x.name && p.color === x.color && p.size === x.size; })[0];
-      if (p) state.items.push({ p: p, qty: x.qty }); else missing++;
+      // 제품 이름은 목록이 갱신되며 바뀔 수 있어 품번·컬러·사이즈로만 찾습니다
+      var p = state.products.filter(function (p) { return p.code === x.code && p.color === x.color && p.size === x.size; })[0];
+      if (p) state.items.push({ p: p, qty: x.qty }); else gone.push((x.name || x.code) + ' ' + x.color + '/' + x.size);
     });
     if (!isAthlete && d.athleteId) { $('#athleteSel').value = d.athleteId; renderMe(); }
     if (d.supportType) { state.supportType = d.supportType; radioChips($('#supportChips'), ['지원', '구매'], d.supportType, setSupport, { '지원': '지원 (한도 차감)', '구매': '구매' }); }
     if (d.method) { setMethodUI(d.method); state.methodTouched = true; }
     Object.keys(d.ship || {}).forEach(function (k) { if (d.ship[k]) $('#' + k).value = d.ship[k]; });
-    $('#memo').value = d.memo || '';
+    if (d.memo !== undefined) $('#memo').value = d.memo || '';
     renderCart(); addrChanged();
     $('#draftNote').hidden = false;
-    if (missing) TS.toast('재고가 없어진 ' + missing + '개 제품은 목록에서 빠졌습니다.', true);
+    if (gone.length) goneNotice(gone);
     return true;
+  }
+  /** 담아 둔 제품이 지금 신청할 수 없게 됐을 때: 조용히 빼지 않고 무엇이 빠졌는지 알려 줍니다 */
+  function goneNotice(list) {
+    TS.toast('재고가 바뀌어 담은 제품 ' + list.length + '개가 빠졌습니다: ' + list.slice(0, 3).join(', ') + (list.length > 3 ? ' 외' : ''), true);
   }
   $('#resetDraft').addEventListener('click', function () { clearDraft(); location.href = 'order.html'; });
 })();

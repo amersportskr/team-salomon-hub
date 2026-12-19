@@ -415,7 +415,8 @@
     var m = TS.validPin(nw); if (m) return formErr(f, m);
     if (nw !== $('#pinNew2').value) return formErr(f, '새 비밀번호 확인이 일치하지 않습니다.');
     formErr(f, ''); btn.disabled = true;
-    TS.api('changePin', { pin: now, newPin: nw }).then(function () {
+    TS.api('changePin', { pin: now, newPin: nw }).then(function (r) {
+      if (r && r.token) TS.Session.setToken(r.token);
       f.reset(); TS.toast('비밀번호를 바꿨습니다 ✓');
     }).catch(function (x) { if (!TS.handleAuth(x)) formErr(f, x.message); }).then(function () { btn.disabled = false; });
   });

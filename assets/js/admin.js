@@ -15,7 +15,7 @@
   /** 캐시로 먼저 그리고, 서버의 최신 데이터가 오면 다시 그림 */
   function load(force) {
     if (force) TS.Cache.drop('adminData');
-    return TS.cached('adminData', { maxAge: 6 * 3600 * 1000, onData: apply }).then(function () { return true; }).catch(function (e) {
+    return TS.cached('adminData', { maxAge: 6 * 3600 * 1000, force: !!force, onData: apply }).then(function () { return true; }).catch(function (e) {
       if (!TS.handleAuth(e)) TS.toast(e.message, true);
       return false;
     });
@@ -98,6 +98,8 @@
     if (fresh.length) items.push(['출고 전 신청', fresh.length + '건', 'orders', function () { $('#oStatus').value = '요청'; }]);
     if (notSynced.length) items.push(['출고요청서 미반영', notSynced.length + '건', 'settings', null, true]);
     if (old.length) items.push(['2주 넘게 미수령', old.length + '건', 'orders', function () { $('#oStatus').value = ''; $('#oTo').value = shiftDate(today, -14); }, true]);
+    var badC = D.contracts.filter(function (c) { return !athleteName[c.athleteId] || !c.start || !c.end; });
+    if (badC.length) items.push(['계약 정리 필요 (선수 없음·기간 없음)', badC.length + '건', 'limits', function () { $('#lFilter').value = ''; }, true]);
     if (Object.keys(over).length) items.push(['한도 초과 선수', Object.keys(over).length + '명', 'limits', function () { $('#lFilter').value = 'warn'; }, true]);
     if (noResult.length) items.push(['기록 미입력 (지난 대회)', noResult.length + '건', 'entries', function () { $('#eScope').value = ''; }]);
     if (neverIn.length) items.push(['아직 로그인 안 한 선수', neverIn.length + '명', 'athletes']);
@@ -152,19 +154,32 @@
       { label: '배송', get: function (r) {
           var cell = h('span', { class: 'cell-actions' }, r.method,
             r.tracking ? h('a', { href: TS.trackingUrl(r.courier, r.tracking), target: '_blank', rel: 'noopener noreferrer' }, (r.courier || '') + ' ' + r.tracking) : null);
-          if (r.orderNo !== prevNo && r.status !== '취소' && r.status !== '수령') cell.appendChild(h('button', { type: 'button', class: 'btn small ghost', onclick: function () { editTracking(r); } }, r.tracking ? '송장 수정' : '송장 입력'));
+          if (r.orderNo !== prevNo && (r.status === '요청' || r.status === '출고')) cell.appendChild(h('button', { type: 'button', class: 'btn small ghost', onclick: function () { editTracking(r); } }, r.tracking ? '송장 수정' : '송장 입력'));
+          if (r.orderNo !== prevNo && D.orders.some(function (o) { return o.orderNo === r.orderNo && o.status === '요청'; })) cell.appendChild(h('button', { type: 'button', class: 'btn small ghost danger-text', onclick: function () { adminCancel(r); } }, '신청 취소'));
           return cell;
         } },
       { label: '요청 메모', cls: 'wrap', get: function (r) { var v = r.orderNo === prevNo ? h('span') : [r.memo, r.adminMemo ? '[관리] ' + r.adminMemo : ''].filter(Boolean).join(' · '); prevNo = r.orderNo; return v || h('span'); } }
     ], rows, { rowClass: function (r) { return (r.status === '취소' ? 'dim ' : '') + (r.orderNo !== prevNo ? 'group-start' : ''); } }));
   }
-  /** 상태는 보기만 합니다. 수령은 선수가 [받았어요]로, 취소는 선수가 [신청 취소]로, 출고는 송장 입력 또는 물류의 "출고완료"로 바뀝니다. */
+  /** 상태는 보기만 합니다. 수령은 선수가 [받았어요]로, 취소는 선수 또는 관리자가 [신청 취소]로, 출고는 송장 입력 또는 물류의 "출고완료"로 바뀝니다. */
   var STATUS_BADGE = { '요청': 'warn', '출고': 'accent', '수령': 'ok', '취소': 'danger', '교환': '', '반품': '' };
   var STATUS_LABEL = { '요청': '출고 전', '출고': '배송 중', '수령': '수령 완료', '취소': '취소', '교환': '교환함', '반품': '반품함' };
   function statusSelect(o) {
     var st = o.status === '요청' && o.tracking ? '출고' : o.status;
     if (st === '요청' && /확정 예정/.test(o.green || '')) return h('span', { class: 'badge accent', title: o.green }, '초록 확인 · ' + (o.green.match(/→ (\S+ \S+)/) || ['', ''])[1].slice(5) + ' 확정');
     return h('span', { class: 'badge ' + (STATUS_BADGE[st] || '') }, STATUS_LABEL[st] || st);
+  }
+  function adminCancel(o) {
+    TS.modalForm({
+      title: '신청 취소 · ' + o.orderNo,
+      intro: (o.applicant || nameOf(o.athleteId)) + ' 선수 신청 중 "출고 전" 제품을 모두 취소합니다. 한도가 다시 돌아가고, 이미 출고요청서(엑셀)에 적힌 줄에는 취소 표시가 요청됩니다.',
+      fields: [{ name: 'reason', label: '취소 사유 (선수에게 안 보임)', value: '', attrs: { placeholder: '예: 시험 신청, 중복 신청' } }],
+      submitLabel: '신청 취소'
+    }).then(function (v) {
+      if (!v) return;
+      TS.api('adminCancelOrder', { orderNo: o.orderNo, reason: v.reason }).then(function (res) { TS.toast(res.count + '개 제품을 취소했습니다'); load(true); })
+        .catch(function (e) { if (!TS.handleAuth(e)) TS.toast(e.message, true); });
+    });
   }
   function editTracking(o) {
     TS.modalForm({
@@ -242,8 +257,9 @@
   }
   function renderLimits() {
     TS.clear($('#lTable')).appendChild(table([
-      { label: '선수', get: function (r) { return nameOf(r.athleteId); } }, { label: '계약명', get: function (r) { return r.name; } },
-      { label: '계약 기간', get: function (r) { return r.start + ' ~ ' + r.end; } },
+      { label: '선수', get: function (r) { return athleteName[r.athleteId] ? nameOf(r.athleteId) : h('span', { class: 'rt-warn' }, '⚠ ' + r.athleteId + ' (없는 선수)'); } },
+      { label: '계약명', get: function (r) { return r.name; } },
+      { label: '계약 기간', get: function (r) { return r.start && r.end ? r.start + ' ~ ' + r.end : h('span', { class: 'rt-warn' }, '⚠ 기간 없음'); } },
       { label: '지원 한도', num: true, get: function (r) { return TS.won(r.limit); } }, { label: '사용액', num: true, get: function (r) { return TS.won(r.used); } },
       { label: '잔여', num: true, get: function (r) { return TS.won(r.remaining); } }, { label: '사용률', num: true, get: function (r) { return rateBadge(r.rate); } }
     ], filteredContracts(), { rowClass: function (r) { return levelOf(r.rate); } }));

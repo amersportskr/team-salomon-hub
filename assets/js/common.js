@@ -30,28 +30,46 @@
       Session.clear();
       setJSON(remember ? LS : SS, KEY, s);
     },
+    /** 비밀번호를 바꾼 뒤 서버가 준 새 토큰으로 교체 (보관 위치·만료는 그대로) */
+    setToken: function (token) {
+      [SS, LS].forEach(function (st) { var s = getJSON(st, KEY); if (s) { s.token = token; setJSON(st, KEY, s); } });
+    },
     clear: function () { del(SS, KEY); del(LS, KEY); Cache.clearPrivate(); }
   };
 
   // ── API (Apps Script는 text/plain POST로 호출해야 CORS 사전요청이 생기지 않습니다) ──
-  function api(action, data) {
+  // 사람이 몰릴 때: 서버가 "바쁨"이라고 답하면(아무것도 저장하지 않은 상태) 잠시 뒤 자동으로 다시 보냅니다.
+  // 응답이 깨지거나 끊긴 경우는 두 번 저장돼도 괜찮은 요청(읽기·같은 접수번호를 돌려주는 신청)만 다시 보냅니다.
+  var SAFE_RETRY = /^(products|me|races|publicAthletes|adminData|adminProducts|loginCheck|returnSizes|submitOrder)$/;
+  function api(action, data, tries) {
+    tries = tries || 0;
     var url = CFG.API_URL;
     if (!url || url.indexOf('PASTE_') === 0) return Promise.reject(new Error('assets/js/config.js 에 Apps Script 웹 앱 URL을 입력하세요.'));
     var s = Session.get();
+    function again(e) {
+      if (tries >= 2) throw e;
+      var wait = (tries + 1) * 1500 + Math.floor(Math.random() * 1000);
+      return new Promise(function (ok) { setTimeout(ok, wait); }).then(function () { return api(action, data, tries + 1); });
+    }
+    function busyErr() { var e = new Error('지금 접속이 몰려 있습니다. 잠시 후 다시 시도해 주세요. (작성한 내용은 그대로 있어요)'); e.busy = true; return e; }
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: action, data: data || {}, token: s ? s.token : undefined })
     }).then(function (r) {
-      if (!r.ok) throw new Error('서버에 연결할 수 없습니다. (' + r.status + ')');
-      return r.json();
+      if (!r.ok) { var e = busyErr(); e.retry = r.status >= 500 || r.status === 429; throw e; }
+      return r.text().then(function (t) { try { return JSON.parse(t); } catch (x) { var e = busyErr(); e.retry = true; throw e; } });
     }, function () {
-      throw new Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요.');
+      var e = new Error('인터넷 연결을 확인한 뒤 다시 시도해 주세요. (작성한 내용은 그대로 있어요)'); e.retry = true; throw e;
     }).then(function (res) {
       if (res.ok) return res.data;
       var err = new Error(res.error || '오류가 발생했습니다.');
       if (res.auth === false) { err.auth = true; Session.clear(); }
+      if (res.busy) { err.busy = true; return again(err); }
       throw err;
+    }, function (e) {
+      if (e.retry && SAFE_RETRY.test(action)) return again(e);
+      throw e;
     });
   }
 
@@ -103,9 +121,13 @@
     var hit = Cache.peek(action, opts.maxAge);
     if (hit && opts.onData) opts.onData(hit, true);
     if (hit && opts.fresh && Cache.peek(action, opts.fresh)) return Promise.resolve(hit);
-    var p = inflight[action] || (inflight[action] = api(action, opts.data).then(function (v) {
-      delete inflight[action]; Cache.put(action, v); return v;
-    }, function (e) { delete inflight[action]; throw e; }));
+    // force: 저장 직후처럼 "지금 이후의" 데이터가 필요할 때는 진행 중인 예전 요청을 재사용하지 않음
+    var p = (!opts.force && inflight[action]) || (function () {
+      var q = api(action, opts.data).then(function (v) {
+        if (inflight[action] === q) delete inflight[action]; Cache.put(action, v); return v;
+      }, function (e) { if (inflight[action] === q) delete inflight[action]; throw e; });
+      inflight[action] = q; return q;
+    })();
     return p.then(function (v) { if (opts.onData) opts.onData(v, false); return v; },
       function (e) { if (hit && !e.auth) return hit; throw e; });
   }
@@ -521,7 +543,12 @@
 
   // 예상하지 못한 오류가 나면 조용히 멈추지 않고 화면에 알려 줍니다 (원인 확인용)
   window.addEventListener('error', function (e) { if (e && e.message && !/Script error/.test(e.message)) toast('화면 오류: ' + e.message, true); });
-  window.addEventListener('unhandledrejection', function (e) { var m = e && e.reason && e.reason.message; if (m) toast(m, true); });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e && e.reason, m = r && r.message;
+    // 페이지 넘김 애니메이션(view transition)이 빨리 누를 때 취소되는 건 정상이라 알리지 않음
+    if (r && (r.name === 'AbortError' || r.name === 'InvalidStateError' || /transition/i.test(m || ''))) return;
+    if (m) toast(m, true);
+  });
 
   window.TS = { api: api, cached: cached, prefetch: prefetch, Cache: Cache, Session: Session, warmUp: warmUp, store: { local: LS, session: SS, get: getJSON, set: setJSON, del: del },
                 won: won, wonShort: wonShort, comma: comma, pct: pct, todayKST: todayKST, dday: dday, phoneFmt: phoneFmt, h: h, $: $, clear: clear, skeleton: skeleton,
